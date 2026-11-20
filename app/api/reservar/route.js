@@ -5,6 +5,7 @@ import {
   esSlotValido, inicioISO, rangoHora, VENTANA_DIAS, TZ_LABEL,
 } from '@/lib/reservas';
 import { enviarAviso, htmlReserva } from '@/lib/email';
+import { enviarTelegram, textoReservaTelegram } from '@/lib/telegram';
 
 export const dynamic = 'force-dynamic';
 
@@ -105,6 +106,15 @@ export async function POST(request) {
     html: htmlReserva({ nombre, correo, whatsapp, mensaje }, etiquetaFecha(fecha), rangoHora(hora)),
     responderA: correo,
   }).catch(() => {});
+
+  // Aviso por Telegram (si están configurados TELEGRAM_BOT_TOKEN y TELEGRAM_CHAT_ID).
+  await enviarTelegram(
+    textoReservaTelegram({
+      nombre,
+      etiquetaFecha: etiquetaFecha(fecha),
+      rangoHora: rangoHora(hora),
+    })
+  ).catch(() => {});
 
   return NextResponse.json({ ok: true, stored: true });
 }
