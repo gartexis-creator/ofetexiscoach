@@ -1037,6 +1037,10 @@ footer { background:var(--nude); padding:80px 40px 50px; }
   .contacto-hero p { font-size:1rem; line-height:1.7; }
   .contacto-grid { display:flex; flex-direction:column; gap:36px; }
   .contacto-grid .reservas-bloque { order:-1; }
+  .contacto-grid > * { min-width:0; width:100%; }
+  footer { padding-left:22px; padding-right:22px; }
+  .footer-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:30px 20px; }
+  .footer-col a { overflow-wrap:anywhere; }
   .contacto-info { position:static; }
   .reservas-bloque { padding:26px 18px; border-radius:22px; }
   .rsv-tz-note { max-width:none; text-align:left; }
