@@ -1,4 +1,5 @@
 import ContactoFlujo from '../components/ContactoFlujo';
+import { EMAIL, WA_HREF } from '@/lib/contacto';
 
 export const metadata = {
   title: 'Agenda tu primera sesión gratis | Ofelia Texis',
@@ -6,23 +7,20 @@ export const metadata = {
     'Reserva en línea tu primera sesión gratuita de coaching: 30 minutos, online, sin costo y sin compromiso. Elige tu día y horario.',
 };
 
-const EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'soberaniarelacional@gmail.com';
-const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '525572473984';
-const WA_MENSAJE = 'Hola Ofelia, vengo de tu página web y me gustaría agendar mi primera sesión gratuita. 🌸';
 
 export default function ContactoPage() {
-  const waHref = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(WA_MENSAJE)}`;
+  const waHref = WA_HREF;
 
   return (
     <div className="page-contacto">
       <div className="contacto-hero">
         <div className="seccion-label center">Hablemos</div>
-        <h2 className="reveal">
+        <h2>
           Agenda tu primera
           <br />
           sesión gratis
         </h2>
-        <p className="reveal">
+        <p>
           Elige tu día y horario aquí abajo. Una conversación de 30 minutos,
           online, sin costo y sin compromiso.
         </p>
@@ -30,7 +28,7 @@ export default function ContactoPage() {
 
       <div className="container">
         <div className="contacto-grid">
-          <div className="contacto-info reveal">
+          <div className="contacto-info">
             <h3>
               ¿Qué pasa en
               <br />

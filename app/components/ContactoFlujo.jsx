@@ -6,7 +6,7 @@ import Reservas from './Reservas';
 // La persona elige día y hora, luego deja sus datos. Mínima fricción.
 export default function ContactoFlujo() {
   return (
-    <div className="reservas-bloque reveal">
+    <div className="reservas-bloque" id="agenda">
       <Reservas />
     </div>
   );

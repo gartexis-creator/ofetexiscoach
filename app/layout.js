@@ -45,6 +45,7 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: '#FDF0F0',
+  colorScheme: 'only light',
 };
 
 export default function RootLayout({ children }) {

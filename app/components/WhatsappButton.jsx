@@ -1,12 +1,44 @@
-const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '525572473984';
-const MENSAJE = 'Hola Ofelia, vengo de tu página web y me gustaría agendar mi Sesión de Claridad. 🌸';
+'use client';
+
+import { useEffect, useState } from 'react';
+import { WA_HREF } from '@/lib/contacto';
 
 export default function WhatsappButton() {
-  const href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(MENSAJE)}`;
+  const href = WA_HREF;
+  const [oculto, setOculto] = useState(false);
+
+  // En móvil: no tapar el botón principal del inicio ni los enlaces del pie.
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 960px)');
+    let pieVisible = false;
+    const calcular = () => {
+      if (!mq.matches) return setOculto(false);
+      const arriba = window.scrollY < window.innerHeight * 0.85;
+      setOculto(arriba || pieVisible);
+    };
+    const pie = document.querySelector('footer');
+    const obs = pie
+      ? new IntersectionObserver(([e]) => {
+          pieVisible = e.isIntersecting;
+          calcular();
+        })
+      : null;
+    if (pie) obs.observe(pie);
+    calcular();
+    window.addEventListener('scroll', calcular, { passive: true });
+    mq.addEventListener?.('change', calcular);
+    return () => {
+      obs?.disconnect();
+      window.removeEventListener('scroll', calcular);
+      mq.removeEventListener?.('change', calcular);
+    };
+  }, []);
 
   return (
     <a
-      className="whatsapp-btn"
+      className={`whatsapp-btn${oculto ? ' oculto' : ''}`}
+      aria-hidden={oculto || undefined}
+      tabIndex={oculto ? -1 : undefined}
       href={href}
       target="_blank"
       rel="noopener noreferrer"

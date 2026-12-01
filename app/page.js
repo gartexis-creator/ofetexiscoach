@@ -1,15 +1,13 @@
 import Link from 'next/link';
 import Hero from './components/Hero';
 import { getTestimonios } from '@/lib/content';
+import { WA_HREF } from '@/lib/contacto';
 
 export const dynamic = 'force-dynamic';
 
 const BANNER =
   'https://bizgyycqbwyczqcavmrp.supabase.co/storage/v1/object/public/imagenes/ofelia/ofelia-banner.jpg';
 
-const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '525572473984';
-const WA_MENSAJE =
-  'Hola Ofelia, vengo de tu página web y me gustaría agendar mi primera sesión gratuita. 🌸';
 
 const CONECTORES = new Set(['de', 'del', 'la', 'el', 'y', 'en', '·', '&']);
 function iniciales(nombre) {
@@ -62,7 +60,7 @@ function Autora({ nombre, detalle, foto, pais, bandera, dorado }) {
 }
 
 export default async function InicioPage() {
-  const waHref = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(WA_MENSAJE)}`;
+  const waHref = WA_HREF;
 
   const testimonios = await getTestimonios();
   const destacado = testimonios.find((t) => t.destacado) || testimonios[0] || null;
@@ -154,7 +152,7 @@ export default async function InicioPage() {
             ajusta a ti y la inversión que mejor te acompaña.
           </p>
           <div style={{ marginTop: '26px' }}>
-            <Link className="btn-secundario" href="/servicios">
+            <Link className="btn-secundario" href="/proceso">
               Ver el proceso completo
             </Link>
           </div>

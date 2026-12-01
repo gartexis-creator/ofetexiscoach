@@ -4,7 +4,7 @@ export const metadata = {
     'Condiciones de uso del sitio y de los servicios de coaching y acompañamiento de Soberanía Relacional (Ofelia Texis).',
 };
 
-const EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'soberaniarelacional@gmail.com';
+import { EMAIL } from '@/lib/contacto';
 
 export default function TerminosPage() {
   return (

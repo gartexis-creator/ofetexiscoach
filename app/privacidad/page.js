@@ -4,7 +4,7 @@ export const metadata = {
     'Cómo Soberanía Relacional (Ofelia Texis) recaba, usa y protege tus datos personales.',
 };
 
-const EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'soberaniarelacional@gmail.com';
+import { EMAIL } from '@/lib/contacto';
 
 export default function PrivacidadPage() {
   return (

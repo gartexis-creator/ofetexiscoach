@@ -10,8 +10,13 @@ export default function ScrollReveal() {
   const pathname = usePathname();
 
   useEffect(() => {
+    document.documentElement.classList.add('js-reveal');
+    // Red de seguridad: nunca dejar contenido invisible.
+    const t = setTimeout(() => {
+      document.querySelectorAll('.reveal:not(.visible)').forEach((el) => el.classList.add('visible'));
+    }, 2500);
     const els = document.querySelectorAll('.reveal:not(.visible)');
-    if (!els.length) return;
+    if (!els.length) return () => clearTimeout(t);
 
     const obs = new IntersectionObserver(
       (entries) => {
@@ -26,7 +31,10 @@ export default function ScrollReveal() {
     );
 
     els.forEach((el) => obs.observe(el));
-    return () => obs.disconnect();
+    return () => {
+      clearTimeout(t);
+      obs.disconnect();
+    };
   }, [pathname]);
 
   return null;

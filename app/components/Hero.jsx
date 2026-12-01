@@ -2,13 +2,11 @@
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { WA_HREF } from '@/lib/contacto';
 
 const RETRATO =
   'https://bizgyycqbwyczqcavmrp.supabase.co/storage/v1/object/public/imagenes/ofelia/ofelia-principal.jpg';
 
-const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '525572473984';
-const WA_MENSAJE =
-  'Hola Ofelia, vengo de tu página web y quiero información sobre tu coaching. 🌸';
 
 export default function Hero() {
   const ref = useRef(null);
@@ -49,7 +47,7 @@ export default function Hero() {
     };
   }, []);
 
-  const waHref = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(WA_MENSAJE)}`;
+  const waHref = WA_HREF;
 
   return (
     <section className="hero hero-split" ref={ref}>
@@ -116,7 +114,14 @@ export default function Hero() {
         <div className="hero-foto animate-fade-up delay-2">
           <div className="hero-foto-frame">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={RETRATO} alt="Ofelia Texis, coach de vida y transformación" />
+            <img
+              src={RETRATO}
+              alt="Ofelia Texis, coach de vida y transformación"
+              width="800"
+              height="1000"
+              loading="eager"
+              fetchPriority="high"
+            />
           </div>
           <div className="hero-foto-chip">
             <span className="hero-foto-chip-stars">★★★★★</span>

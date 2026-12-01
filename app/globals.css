@@ -15,8 +15,8 @@
     --sans: var(--font-jost), 'Jost', sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { font-family: var(--sans); background: var(--rosa-fondo); color: var(--nude); line-height: 1.8; overflow-x: hidden; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; overflow-x: clip; color-scheme: only light; }
+body { font-family: var(--sans); background: var(--rosa-fondo); color: var(--nude); line-height: 1.8; overflow-x: hidden; overflow-x: clip; }
 h1,h2,h3,h4,blockquote { font-family: var(--serif); }
 a { color: inherit; }
 
@@ -120,7 +120,9 @@ nav.scrolled { box-shadow: 0 4px 24px rgba(61,43,46,0.08); }
     font-family:var(--sans);
 }
 .btn-secundario:hover { background:var(--mauve); color:white; transform:translateY(-4px); }
-.reveal { opacity:0; transform:translateY(30px); transition:opacity .8s ease,transform .8s ease; }
+/* Solo se oculta si el JS ya cargó (html.js-reveal); sin JS el contenido se ve. */
+.reveal { transition:opacity .8s ease,transform .8s ease; }
+html.js-reveal .reveal:not(.visible) { opacity:0; transform:translateY(30px); }
 .reveal.visible { opacity:1; transform:translateY(0); }
 .divider { width:60px; height:2px; background:linear-gradient(90deg,var(--mauve),var(--dorado)); border-radius:2px; }
 
@@ -937,6 +939,11 @@ footer { background:var(--nude); padding:80px 40px 50px; }
     opacity:0; pointer-events:none; transition:opacity .3s;
 }
 .whatsapp-btn:hover .whatsapp-tooltip { opacity:1; }
+.whatsapp-btn { transition:transform .3s, box-shadow .3s, opacity .3s, visibility .3s; }
+.whatsapp-btn.oculto { opacity:0; visibility:hidden; pointer-events:none; }
+.rsv-privacidad { text-align:center; font-size:.78rem; color:var(--nude-light); margin-top:12px; }
+.rsv-privacidad a { color:var(--mauve); text-decoration:underline; }
+.hero-foto-frame { background:#F3E3E1; }
 
 /* ===========================
    RESPONSIVE
@@ -989,4 +996,51 @@ footer { background:var(--nude); padding:80px 40px 50px; }
     .home-quien-foto { aspect-ratio:4/3; max-height:360px; }
     .home-cta-ring { width:360px; height:360px; }
     .home-cta-ring-2 { width:560px; height:560px; }
+}
+
+/* ═══ /proceso ═══ */
+.page-proceso { background:var(--crema); }
+.proceso-intro { max-width:620px; margin:16px auto 0 !important; font-size:1.05rem !important; line-height:1.8; }
+.proceso-pasos { list-style:none; max-width:780px; margin:20px auto 0; padding:0; display:flex; flex-direction:column; gap:22px; }
+.proceso-paso { padding:38px 36px; }
+.proceso-btn { margin-top:22px; display:inline-block; text-align:center; }
+.proceso-cierre { text-align:center; padding:60px 0 110px; }
+.proceso-cierre .titulo-seccion { text-align:center; margin-bottom:10px; }
+.legal-body a { color:var(--mauve); text-decoration:underline; }
+@media (max-width:600px) {
+  .proceso-paso { padding:30px 22px; }
+  .proceso-btn { display:block; width:100%; padding-left:18px; padding-right:18px; }
+}
+
+/* ═══ Correcciones móvil ═══ */
+@media (max-width:960px) {
+  /* Héroe: sin óvalos/aurora decorativos, texto visible desde el primer instante */
+  .hero-decor { display:none; }
+  .hero .animate-fade-up, .hero .animate-fade-in { animation:none; opacity:1; }
+  .hero-title-word { background:none; -webkit-text-fill-color:currentColor; color:var(--ciruela-oscuro); animation:none; }
+  .hero-h1-sub { color:var(--ciruela); }
+  .hero-split h1 { font-size:clamp(2.3rem,10vw,3.2rem); overflow-wrap:break-word; }
+  .hero-desc { color:var(--nude); }
+  .hero-btn { display:block; width:100%; max-width:420px; margin:0 auto; padding:18px 22px; letter-spacing:2px; font-size:.82rem; }
+  .btn-primario { background:linear-gradient(135deg,var(--ciruela),var(--ciruela-oscuro)); color:#fff; }
+  .hero-badge { letter-spacing:2px; padding:9px 16px; }
+  /* Botón flotante de WhatsApp más pequeño y pegado a la esquina */
+  .whatsapp-btn { width:50px; height:50px; bottom:16px; right:14px; animation:none; }
+  .whatsapp-btn svg { width:26px; }
+  .whatsapp-tooltip { display:none; }
+  footer { padding-bottom:90px; }
+  /* En móvil no ocultamos contenido por animaciones de scroll (evita huecos en blanco) */
+  html.js-reveal .reveal:not(.visible) { opacity:1; transform:none; }
+  /* /contacto: la agenda primero */
+  .contacto-hero { padding:104px 22px 26px; }
+  .contacto-hero h2 { font-size:2.2rem; margin-bottom:12px; }
+  .contacto-hero p { font-size:1rem; line-height:1.7; }
+  .contacto-grid { display:flex; flex-direction:column; gap:36px; }
+  .contacto-grid .reservas-bloque { order:-1; }
+  .contacto-info { position:static; }
+  .reservas-bloque { padding:26px 18px; border-radius:22px; }
+  .rsv-tz-note { max-width:none; text-align:left; }
+  .rsv-horas { grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); }
+  .legal-hero { padding:120px 22px 20px; }
+  .legal-body { padding:10px 22px 80px; }
 }

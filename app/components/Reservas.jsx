@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { etiquetaFechaCorta } from '@/lib/reservas';
 
 function rango(hhmm) {
   const [h, m] = hhmm.split(':').map(Number);
   const fin = h * 60 + m + 30;
-  return `${hhmm} – ${String(Math.floor(fin / 60)).padStart(2, '0')}:${String(fin % 60).padStart(2, '0')}`;
+  return `${hhmm}–${String(Math.floor(fin / 60)).padStart(2, '0')}:${String(fin % 60).padStart(2, '0')}`;
 }
 
 function googleCalUrl({ fecha, hora, nombre }) {
@@ -122,11 +123,11 @@ export default function Reservas({ inicial }) {
           <span className="rsv-badge">Primera sesión · 30 min · Gratis</span>
           <h3 className="rsv-titulo">Agenda tu sesión</h3>
         </div>
-        <p className="rsv-tz-note">Horarios en hora de la Ciudad de México 🇲🇽</p>
+        <p className="rsv-tz-note">Horarios en hora de la Ciudad de México</p>
       </div>
 
       {/* Barra de progreso */}
-      {!cargando && dias.length > 0 && (
+      {(cargando || dias.length > 0) && (
         <div className="rsv-steps" aria-hidden="true">
           <span className={`rsv-step${paso >= 1 ? ' on' : ''}`}>
             <i>1</i> Día
@@ -186,8 +187,7 @@ export default function Reservas({ inicial }) {
                 className={`rsv-hora${s === horaSel ? ' activo' : ''}`}
                 onClick={() => setHoraSel(s)}
               >
-                {s}
-                <small>{rango(s).split(' – ')[1]}</small>
+                {rango(s)}
               </button>
             ))}
           </div>
@@ -195,14 +195,14 @@ export default function Reservas({ inicial }) {
           {horaSel && (
             <div className="rsv-datos">
               <div className="rsv-paso-label">
-                <span className="rsv-paso-n">3</span> Déjame tus datos
+                <span className="rsv-paso-n">3</span> Tus datos
               </div>
               <div className="rsv-resumen">
                 <span className="rsv-resumen-ico">📅</span>
                 <span>
                   <strong>{dia?.etiqueta}</strong>
                   <br />
-                  {rango(horaSel)} h · hora CDMX
+                  {rango(horaSel)} · hora de la Ciudad de México
                 </span>
               </div>
               <div className="form-row">
@@ -216,11 +216,11 @@ export default function Reservas({ inicial }) {
                 </div>
               </div>
               <div className="form-group">
-                <label>WhatsApp</label>
+                <label>WhatsApp (opcional)</label>
                 <input type="text" value={form.whatsapp} onChange={(e) => set('whatsapp', e.target.value)} placeholder="Para confirmarte la sesión" />
               </div>
               <div className="form-group">
-                <label>¿Algo que quieras contarme? (opcional)</label>
+                <label>Nota (opcional)</label>
                 <textarea value={form.mensaje} onChange={(e) => set('mensaje', e.target.value)} style={{ minHeight: 80 }} placeholder="Cuéntame brevemente qué te trae aquí…" />
               </div>
 
@@ -230,10 +230,20 @@ export default function Reservas({ inicial }) {
                 {enviando ? 'Agendando…' : 'Confirmar mi sesión gratuita'}
               </button>
               <p className="rsv-nota-final">Sin costo · Sin compromiso · Cancela cuando quieras</p>
+              <p className="rsv-privacidad">
+                Al confirmar aceptas nuestro{' '}
+                <Link href="/aviso-privacidad">Aviso de privacidad</Link>.
+              </p>
             </div>
           )}
 
           {!horaSel && error && <div className="form-error" style={{ marginTop: 12 }}>{error}</div>}
+          {!horaSel && (
+            <p className="rsv-privacidad">
+              Tus datos se tratan conforme a nuestro{' '}
+              <Link href="/aviso-privacidad">Aviso de privacidad</Link>.
+            </p>
+          )}
         </form>
       )}
     </div>
