@@ -1044,6 +1044,9 @@ footer { background:var(--nude); padding:80px 40px 50px; }
   .contacto-info { position:static; }
   .reservas-bloque { padding:26px 18px; border-radius:22px; }
   .rsv-tz-note { max-width:none; text-align:left; }
+  .rsv-steps { gap:5px; }
+  .rsv-step { font-size:.64rem; gap:5px; letter-spacing:0; }
+  .rsv-step-line { min-width:6px; }
   .rsv-horas { grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); }
   .legal-hero { padding:120px 22px 20px; }
   .legal-body { padding:10px 22px 80px; }
